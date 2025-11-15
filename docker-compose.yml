@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
+    environment:
+      - FLASK_SECRET=replace_this_with_a_real_secret
+      - ADMIN_USER=admin
+      - ADMIN_PASS=password
+    restart: unless-stopped
